@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimaya · kimaya.ink</title>
+<meta name="description" content="Kimaya: art for sale, pre-loved clothes, tech devlogs and research notes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M16 4 28 16 16 28 4 16Z' fill='none' stroke='%23ead6ab' stroke-width='3'/%3E%3Cpath d='M16 11 21 16 16 21 11 16Z' fill='%23c8443b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="logo" href="#home">kimaya<span>.ink</span></a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links">
+    <a href="#art">Art</a>
+    <a href="#wardrobe">Wardrobe</a>
+    <a href="#devlog">Devlog</a>
+    <a href="#research">Research</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section class="view home" id="v-home" data-view="home">
+    <div class="hero">
+
+      <div class="keys" id="keys" data-open="false">
+        <button class="clasp" id="clasp" aria-label="Open or close the keychain">
+          <svg viewBox="0 0 80 150" aria-hidden="true">
+            <rect x="16" y="4" width="48" height="80" rx="24" fill="none" stroke="var(--cream)" stroke-width="7"/>
+            <rect x="6" y="76" width="68" height="32" rx="6" fill="var(--cream)"/>
+            <circle cx="40" cy="92" r="7" fill="var(--bg)"/>
+            <circle cx="40" cy="128" r="18" fill="none" stroke="var(--cream)" stroke-width="6"/>
+          </svg>
+        </button>
+        <button class="tag t-research" data-go="research" style="--c:14deg;--o:62deg"><i class="string"></i><span class="body"><b class="label">research</b></span></button>
+        <button class="tag t-wardrobe" data-go="wardrobe" style="--c:28deg;--o:22deg"><i class="string"></i><span class="body"><b class="label">wardrobe</b></span></button>
+        <button class="tag t-devlog" data-go="devlog" style="--c:-4deg;--o:-20deg"><i class="string"></i><span class="body"><b class="label">devlog</b></span></button>
+        <button class="tag t-art" data-go="art" style="--c:-22deg;--o:-62deg"><i class="string"></i><span class="body"><b class="label">art</b></span></button>
+      </div>
+
+      <div class="hero-foot">
+        <h1>Kimaya</h1>
+        <p>I make art, re-home my clothes, build things with code, and write down what I learn along the way.</p>
+      </div>
+    </div>
+
+    <div class="border" aria-hidden="true"></div>
+
+    <div class="band index">
+      <div class="idx-text">
+        <h2>Everything, in one thread</h2>
+        <p>Scroll the thread to browse every piece, garment and post. Tap one to open it.</p>
+        <p class="muted" id="idxNow" aria-live="polite"></p>
+      </div>
+      <div class="arc" id="arc" tabindex="0" aria-label="All items, scrollable"></div>
+    </div>
+
+    <footer class="foot">
+      <p>© <span id="year"></span> Kimaya · kimaya.ink</p>
+      <p>Listings, posts and prices are sample content for now.</p>
+    </footer>
+  </section>
+
+  <section class="view page" id="v-art" data-view="art" hidden>
+    <div class="copy">
+      <span class="no">01</span>
+      <h2>Art for sale</h2>
+      <p class="lede">Original paintings and prints, shipped from India. Tap Buy to message me.</p>
+      <div class="filters" id="artFilters"></div>
+      <div class="rail" id="artGrid"></div>
+    </div>
+  </section>
+
+  <section class="view page" id="v-wardrobe" data-view="wardrobe" hidden>
+    <div class="copy">
+      <span class="no">02</span>
+      <h2>Wardrobe resale</h2>
+      <p class="lede">Pieces from my own closet, worn with love and ready for a new home.</p>
+      <label class="toggle"><input type="checkbox" id="hideSold"> Hide sold pieces</label>
+      <div class="rail" id="clothGrid"></div>
+    </div>
+  </section>
+
+  <section class="view page" id="v-devlog" data-view="devlog" hidden>
+    <div class="copy">
+      <span class="no">03</span>
+      <h2>Devlog</h2>
+      <p class="lede">Notes from building my tech projects: what worked, what broke, what's next.</p>
+      <ol class="list posts" id="devPosts"></ol>
+    </div>
+  </section>
+
+  <section class="view page" id="v-research" data-view="research" hidden>
+    <div class="copy">
+      <span class="no">04</span>
+      <h2>Research</h2>
+      <p class="lede">Longer writing from my own research, with the abstract up front.</p>
+      <div class="list papers" id="papers"></div>
+    </div>
+  </section>
+
+  <section class="view page" id="v-about" data-view="about" hidden>
+    <div class="copy">
+      <span class="no">05</span>
+      <h2>About</h2>
+      <p class="lede">I'm Kimaya. I grew up around the woven motifs of Assam, and I work somewhere between art, fashion and technology. This site is my small shop, my lab notebook, and my reading room.</p>
+      <p class="links">
+        <a href="mailto:hello@kimaya.ink">hello@kimaya.ink</a>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      </p>
+      <p class="muted">The woven border and the motifs behind each page (gos, gol buta, japi and kingkhap) are original pixel drawings based on traditional Assamese weaving motifs.</p>
+    </div>
+  </section>
+
+  <canvas class="loom" id="loom" aria-hidden="true"></canvas>
+
+  <div class="corners" id="corners" hidden>
+    <span>From Assam</span><span>Independent maker</span><span>Since 2026</span><span id="pageNo">01 / 05</span>
+  </div>
+</main>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="x" id="sheetClose" aria-label="Close">×</button>
+    <p class="muted" id="sheetKind"></p>
+    <h3 id="sheetTitle"></h3>
+    <p id="sheetMeta"></p>
+    <p>To buy, email <b>hello@kimaya.ink</b> or DM me on Instagram with the item name. Copy the message below to make it quick.</p>
+    <textarea id="sheetMsg" rows="3" readonly></textarea>
+    <div class="row">
+      <button class="btn" id="copyBtn">Copy message</button>
+      <a class="btn ghost" id="mailBtn" href="#">Open email</a>
+    </div>
+    <p class="muted" id="copyStatus" role="status"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
