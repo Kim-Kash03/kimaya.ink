@@ -409,7 +409,8 @@
       for (let e = el; e && e !== home; e = e.offsetParent) { l += e.offsetLeft; t += e.offsetTop; }
       return { l, t, r: l + el.offsetWidth, b: t + el.offsetHeight, w: el.offsetWidth, h: el.offsetHeight };
     };
-    const q = sel => pos(home.querySelector(sel));
+    const q = sel => { const el = home.querySelector(sel); return el && pos(el); };
+    // lede: the intro line beside the name, if there is one.
     const hf = q(".hero-foot"), h1 = q(".hero h1"), lede = q(".hero-foot > p"), band = q(".border"), idx = q(".idx-text"), A = pos(arc), foot = q(".foot");
 
     // The keychain scales and swings around its transform-origin, so that point is where the layout put it.
@@ -424,11 +425,11 @@
     // Where the list's titles sit (see bend), less a 12px gap for the thread.
     const R = A.h * .9, mid = A.t + A.h / 2, sx = A.l + parseFloat(getComputedStyle(arc).paddingLeft) - 12;
     const spine = dy => [sx + (reduce ? 0 : arcBend(Math.min(Math.abs(dy), R - 1), R)), mid + dy];
-    // Wide screens: drop between the name and the intro, straight into the top of the list beside it.
-    // Narrow screens (everything stacked): run down the left margin instead.
-    const wide = A.l > idx.r, beside = lede.t < h1.b - 10;
+    // Wide screens: drop just right of the name (and left of the intro, if it sits beside it),
+    // straight into the top of the list. Narrow screens (everything stacked): run down the left margin.
+    const wide = A.l > idx.r, beside = lede && lede.t < h1.b - 10;
     const xd = !wide ? parseFloat(getComputedStyle(keys.parentElement).paddingLeft) / 2
-      : beside ? Math.min(Math.max(spine(-A.h / 2)[0] + 36, h1.r + 40), lede.l - 40) : spine(-A.h / 2)[0] + 36;
+      : Math.min(Math.max(spine(-A.h / 2)[0] + 36, h1.r + 40), beside ? lede.l - 40 : W - 40);
 
     const P = [];
     const curl = (x, y, angle, size) => {
@@ -473,41 +474,6 @@
   }
   new ResizeObserver(drawThread).observe(home);
   document.fonts?.ready.then(drawThread);
-
-  // The name lights up in dot-matrix letters, then each letter pops into comic lettering.
-  // Pointing at it (or tapping it) turns it back into dots for a moment.
-  const nameEl = $("name"), NAME = nameEl.textContent.trim(), TILT = [-3, 2.5, -1.5, 3, -2.5, 1.5];
-  nameEl.innerHTML = `<span class="sr-only">${esc(NAME)}</span><span class="word" aria-hidden="true">${[...NAME].map((ch, i) =>
-    `<span class="ch" style="--i:${i};--r:${TILT[i % TILT.length]}deg"><span class="d">${esc(ch)}</span><span class="c">${esc(ch)}</span></span>`).join("")}</span>`;
-  const chs = [...nameEl.querySelectorAll(".ch")];
-  function sizeName() {
-    // Widths in em, so they scale with the heading. The dots are shrunk to make both words equally wide,
-    // so the intro beside the name and the thread never move.
-    nameEl.style.setProperty("--dk", 1);
-    const em = parseFloat(getComputedStyle(nameEl).fontSize);
-    const wd = chs.map(c => c.firstChild.offsetWidth), wc = chs.map(c => c.lastChild.offsetWidth);
-    const k = wc.reduce((a, b) => a + b) / wd.reduce((a, b) => a + b);
-    nameEl.style.setProperty("--dk", k.toFixed(3));
-    chs.forEach((c, i) => { c.style.setProperty("--wd", (wd[i] * k / em).toFixed(3) + "em"); c.style.setProperty("--wc", (wc[i] / em).toFixed(3) + "em"); });
-  }
-  let nameTimer = 0;
-  const toComic = on => { if (nameEl.classList.contains("lit")) nameEl.classList.toggle("comic", on); };
-  const fontsIn = Promise.all([document.fonts.load("600 1em Array"), document.fonts.load("1em Comico")]).catch(() => {});
-  Promise.race([fontsIn, new Promise(r => setTimeout(r, 3000))]).then(() => {
-    sizeName();
-    nameEl.classList.add("lit");
-    if (reduce) nameEl.classList.add("comic");
-    else nameTimer = setTimeout(() => toComic(!nameEl.matches(":hover")), 1500);
-    drawThread();
-  });
-  nameEl.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { clearTimeout(nameTimer); toComic(false); } });
-  nameEl.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") toComic(true); });
-  nameEl.addEventListener("click", () => {
-    if (!matchMedia("(hover: none)").matches) return;
-    clearTimeout(nameTimer);
-    toComic(false);
-    nameTimer = setTimeout(() => toComic(true), 1400);
-  });
 
   const peek = $("peek"), track = $("peekTrack"), stage = $("peekPic"), story = $("peekStory");
   let peekList = [], peekAt = 0, peekItem = null, peekKind = "art", peekViews = [], peekSrc, zoomRaf = 0, aim = null, org = null;
