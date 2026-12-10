@@ -1,5 +1,5 @@
 {
-  const EMAIL = "hello@kimaya.ink";
+  const EMAIL = "kimkash.official@gmail.com";
 
   const art = [
     { id: "a1", title: "Gamosa Grid", medium: "Acrylic on canvas", size: "40 × 50 cm", price: 6500, type: "Original", palette: ["#a3312b", "#ead6ab", "#0b0a09"], sold: false },
@@ -194,7 +194,7 @@
   const artTypes = ["All", ...new Set(art.map(a => a.type))];
   let artFilter = "All";
   const card = (p, img, metaHTML, kind) => `
-    <article class="item${p.sold ? " sold" : ""}" id="${esc(p.id)}">${img}
+    <article class="item${p.sold ? " sold" : ""}" id="${esc(p.id)}" data-kind="${kind}"><button class="pic" aria-label="View ${esc(p.title)} full screen">${img}</button>
       <div class="body2"><h3>${esc(p.title)}</h3>${metaHTML}
         <div class="price"><b>${inr(p.price)}</b>${p.sold ? `<span class="badge">Sold</span>` : `<button class="btn" data-buy="${kind}:${esc(p.id)}">Buy</button>`}</div>
       </div></article>`;
@@ -280,6 +280,8 @@
       $("corners").hidden = route === "home";
       $("pageNo").textContent = `${String(ROUTES.indexOf(route)).padStart(2, "0")} / 05`;
       document.body.classList.toggle("locked", route !== "home");
+      $("peek").hidden = true;
+      document.body.classList.remove("peeking");
       if (current !== null) window.scrollTo(0, 0);
       if (route === "home") setKeys(false);
       current = route;
@@ -345,6 +347,44 @@
     go(x.route, x.id);
   });
 
+  const peek = $("peek");
+  let peekList = [], peekAt = 0;
+  const findItem = (kind, id) => (kind === "art" ? art : clothes).find(x => x.id === id);
+  function showPeek() {
+    const el = peekList[peekAt], kind = el.dataset.kind, p = findItem(kind, el.id);
+    $("peekPic").innerHTML = el.querySelector(".pic").innerHTML;
+    $("peekCount").textContent = `${peekAt + 1} / ${peekList.length} · ${kind === "art" ? "Art" : "Wardrobe"}`;
+    $("peekTitle").textContent = p.title;
+    $("peekMeta").textContent = kind === "art" ? `${p.medium} · ${p.size} · ${p.type}` : `${p.detail} · Condition: ${p.condition}`;
+    $("peekPrice").innerHTML = `<b>${inr(p.price)}</b>${p.sold ? `<span class="badge">Sold</span>` : `<button class="btn" data-buy="${kind}:${esc(p.id)}">Buy</button>`}`;
+    $("peekPrev").hidden = $("peekNext").hidden = peekList.length < 2;
+  }
+  function openPeek(item) {
+    peekList = [...item.parentElement.querySelectorAll(".item")];
+    peekAt = peekList.indexOf(item);
+    showPeek();
+    peek.hidden = false;
+    document.body.classList.add("peeking");
+    $("peekClose").focus();
+  }
+  function closePeek() {
+    peek.hidden = true;
+    document.body.classList.remove("peeking");
+    const el = peekList[peekAt];
+    if (!el) return;
+    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+    el.querySelector(".pic").focus({ preventScroll: true });
+  }
+  const stepPeek = d => { peekAt = (peekAt + d + peekList.length) % peekList.length; showPeek(); };
+  document.addEventListener("click", e => {
+    const item = e.target.closest(".rail .item");
+    if (item && !e.target.closest("[data-buy]")) openPeek(item);
+  });
+  $("peekClose").addEventListener("click", closePeek);
+  $("peekPrev").addEventListener("click", () => stepPeek(-1));
+  $("peekNext").addEventListener("click", () => stepPeek(1));
+  peek.addEventListener("click", e => { if (e.target === peek || e.target.classList.contains("peek-card")) closePeek(); });
+
   const sheet = $("sheet");
   let lastFocus = null;
   function openSheet(kind, id) {
@@ -366,7 +406,8 @@
   $("sheetClose").addEventListener("click", closeSheet);
   sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { if (!sheet.hidden) closeSheet(); else setKeys(false); }
+    if (e.key === "Escape") { if (!sheet.hidden) closeSheet(); else if (!peek.hidden) closePeek(); else setKeys(false); }
+    else if (!peek.hidden && sheet.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); stepPeek(e.key === "ArrowRight" ? 1 : -1); }
   });
   $("copyBtn").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText($("sheetMsg").value); $("copyStatus").textContent = "Copied. Paste it in an email or DM."; }
