@@ -1,40 +1,5 @@
 [
   {
-    "id": "a1",
-    "title": "Gamosa Grid",
-    "medium": "Acrylic on canvas",
-    "size": "40 × 50 cm",
-    "price": 6500,
-    "type": "Original",
-    "palette": [
-      "#a3312b",
-      "#ead6ab",
-      "#0b0a09"
-    ],
-    "sold": false,
-    "views": [
-      {
-        "zoom": 1
-      },
-      {
-        "zoom": 2.5,
-        "x": 72,
-        "y": 24,
-        "note": "Edge"
-      },
-      {
-        "zoom": 5,
-        "x": 30,
-        "y": 76,
-        "note": "Surface"
-      }
-    ],
-    "story": [
-      "A study of the gamosa's red-and-white border: how one thin band of pattern can hold a whole plain field together.",
-      "Built up in layers of acrylic and scraped back between coats, so the surface keeps some of the unevenness of hand-woven cloth. The closer views show the scraped edges."
-    ]
-  },
-  {
     "id": "a2",
     "title": "River Night",
     "medium": "Gouache on paper",
