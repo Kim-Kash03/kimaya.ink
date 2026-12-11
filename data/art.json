@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "title": "In the valleys of my heart",
+    "type": "Original",
+    "medium": "Acrylic on Canvas",
+    "size": "40 x 50 cm",
+    "price": 6113,
+    "sold": false,
+    "hidden": false,
+    "photos": [
+      "img/art/in-the-valleys-of-my-heart-1.webp"
+    ],
+    "story": [
+      "I painted it on my 17th birthday. Flowers bloom from a dark valley floor, some just opening, some heavy, some fading into the glow, with little lights drifting around them like birthday candles.",
+      "The thick reds and pops of yellow stand for the fresh, striking perceptions I wanted to embrace in my life back then. In its own simple way, this was a manifestation.",
+      "A closed circle of red, like the inside of a heart, where nothing stands still.",
+      "This manifestation is a reality I live now, so may this painting bring the same luck to whoever takes it home. Hang it, feel it, and read it however your heart likes <3",
+      "with love."
+    ],
+    "id": "in-the-valleys-of-my-heart"
+  }
+]
