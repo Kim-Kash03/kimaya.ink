@@ -1,5 +1,5 @@
 // The shop's cards, shared by Art and Wardrobe: the picture (a photo, or a drawn stand-in until there is one),
-// title, details and price with a Buy button, and the sideways rail they sit in.
+// title, details and price with a Buy button, hung from the red thread that runs along the sideways rail.
 import { esc, inr, reduce, store, asset, editTools, hiddenBadge } from "../shared/core.js";
 import { bumpMotif } from "../shared/loom.js";
 
@@ -38,15 +38,48 @@ export function picHTML(p, kind, photo, big = false) {
     : `<img src="${esc(sm)}" srcset="${esc(sm)} 720w, ${esc(photo)} 2000w" sizes="(max-width: 900px) 70vw, 300px" alt="${esc(p.title)}" loading="lazy">`;
 }
 
+// What a piece hangs from (see .clipper in shop.css): a red binder clip, a photo cut out of its background
+// (img/shop/clip.webp), clamped on the thread and the top of the frame.
+const CLIP = `<span class="hang" aria-hidden="true"><img class="clipper" src="img/shop/clip.webp" width="64" height="82" alt=""></span>`;
+// The empty clip left on the line when every wardrobe piece has gone.
+export const emptyClip = `<div class="spare" aria-hidden="true">${CLIP}</div>`;
+
 // kind: "art" or "wardrobe"; metaHTML: the lines under the title.
 export const card = (p, kind, metaHTML) => `
-  <article class="item${p.sold ? " sold" : ""}${p.hidden ? " is-hidden" : ""}" id="${kind}-${esc(p.id)}" data-kind="${kind}" data-id="${esc(p.id)}">${editTools(kind, p.id, { move: true })}<button class="pic" aria-label="View ${esc(p.title)} full screen">${picHTML(p, kind, photosOf(p)[0])}</button>
-    <div class="body2"><h3>${esc(p.title)} ${hiddenBadge(p)}</h3>${metaHTML}
-      <div class="price"><b>${inr(p.price)}</b>${p.sold ? `<span class="badge">Sold</span>` : `<button class="btn" data-buy="${kind}:${esc(p.id)}">Buy</button>`}</div>
-    </div></article>`;
+  <article class="item${p.sold ? " sold" : ""}${p.hidden ? " is-hidden" : ""}" id="${kind}-${esc(p.id)}" data-kind="${kind}" data-id="${esc(p.id)}">${editTools(kind, p.id, { move: true })}${CLIP}
+    <div class="frame"><button class="pic" aria-label="View ${esc(p.title)} full screen">${picHTML(p, kind, photosOf(p)[0])}</button>
+      <div class="body2"><h3>${esc(p.title)} ${hiddenBadge(p)}</h3>${metaHTML}
+        <div class="price"><b>${inr(p.price)}</b>${p.sold ? `<span class="badge">Sold</span>` : `<button class="btn" data-buy="${kind}:${esc(p.id)}">Buy</button>`}</div>
+      </div></div></article>`;
 
-// A rail scrolls sideways one card at a time with the mouse wheel; moving to another card re-weaves the loom.
+// The red thread along the top of a rail, drawn as the rail's background so it scrolls with the pieces.
+// It runs from one edge of the rail to the other (--top px down at each end), sagging --sag px at the middle
+// (both from the CSS), and where a piece hangs its weight pulls it DENT px further down (an empty clip, a little):
+// to a point there, easing out over REACH px. Each piece and empty clip gets --apex: how far down the middle of the
+// thread is where it hangs, so its clip sits on the thread.
+// It is redrawn when the pieces change (a filter, an edit) and when the rail changes size.
+const DENT = 9, REACH = 80;
+function thread(rail) {
+  const css = getComputedStyle(rail), TOP = parseFloat(css.getPropertyValue("--top")) || 14, sag = parseFloat(css.getPropertyValue("--sag")) || 12;
+  const w = rail.scrollWidth, h = TOP + sag + DENT + 8;
+  if (!w || !rail.clientHeight) return;
+  const items = [...rail.querySelectorAll(":scope > :is(.item,.spare)")].filter(el => el.offsetWidth);
+  const at = items.map(el => el.offsetLeft + el.offsetWidth / 2), pull = items.map(el => el.matches(".spare") ? DENT * .4 : DENT);
+  const y = x => TOP + sag * 4 * x * (w - x) / (w * w) + at.reduce((d, p, i) => d + pull[i] * Math.max(0, 1 - Math.abs(x - p) / REACH) ** 2, 0);
+  const xs = new Set([w, ...at, ...at.flatMap(p => [-1, 1].flatMap(s => [4, 10, 18, 28, 40, 54].map(k => p + s * k)))]);
+  for (let x = 0; x < w; x += 8) xs.add(x);
+  const d = "M" + [...xs].filter(x => x >= 0 && x <= w).sort((a, b) => a - b).map(x => `${+x.toFixed(1)} ${+y(x).toFixed(1)}`).join("L");
+  items.forEach((el, i) => el.style.setProperty("--apex", `${y(at[i]).toFixed(1)}px`));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="#c8443b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  rail.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  rail.style.backgroundSize = `${w}px ${h}px`;
+}
+
+// A rail scrolls sideways one piece at a time with the mouse wheel; moving to another piece re-weaves the loom.
 document.querySelectorAll(".rail").forEach(rail => {
+  const draw = () => thread(rail);
+  new ResizeObserver(draw).observe(rail);
+  new MutationObserver(draw).observe(rail, { childList: true });
   let at = 0, lock = 0;
   const stepPx = () => (rail.querySelector(".item")?.offsetWidth || rail.clientWidth) + (parseFloat(getComputedStyle(rail).columnGap) || 16);
   rail.addEventListener("scroll", () => { const i = Math.round(rail.scrollLeft / stepPx()); if (i !== at) { at = i; bumpMotif(); } }, { passive: true });

@@ -47,8 +47,8 @@ button{font:inherit;color:inherit}
 @keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 
 .meta{font-size:12px;color:var(--muted)}
-.badge{font-size:11px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--muted);padding:2px 8px;border-radius:999px}
-.btn{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--red);background:var(--red);font:600 13px var(--mono);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:var(--on-red)}
+.badge{font-size:11px;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--muted);padding:2px 8px}
+.btn{min-height:40px;padding:0 16px;border:1px solid var(--red);background:var(--red);font:600 13px var(--mono);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none;color:var(--on-red)}
 .btn:hover{background:var(--red-hi)}
 .btn.ghost{background:none;border-color:var(--cream);color:var(--cream)}
 .empty{color:var(--muted)}

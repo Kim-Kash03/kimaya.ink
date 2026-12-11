@@ -25,10 +25,11 @@
 .t-devlog .body{width:93px;height:210px;--hole-y:11px;--shift:-6.6%}
 .t-art .body{width:111px;height:196px;--hole-y:25px;--shift:21.4%}
 
+/* The words beside the tag sit level with the middle of it. */
+.page-head{display:flex;align-items:center;gap:clamp(18px,3vw,40px);margin-bottom:14px}
+.page-head .lede{margin-bottom:0}
 /* On each page its tag hangs from the red thread on a small steel ring, like the key to that page.
    The ring is at the top middle of .key; the thread drawing (#keyline) runs off the left edge of the screen. */
-.page-head{display:flex;align-items:flex-end;gap:clamp(18px,3vw,40px);margin-bottom:14px}
-.page-head .lede{margin-bottom:12px}
 .key{position:relative;flex:none;zoom:.9;padding-top:34px;--len:16px}
 .key-line{position:absolute;left:calc(50% - 400px);top:0;width:600px;height:80px;overflow:visible;pointer-events:none}
 .key-swing{transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite alternate}

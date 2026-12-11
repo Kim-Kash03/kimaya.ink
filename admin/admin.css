@@ -12,18 +12,18 @@ body.ad-editing{overflow:hidden}
   color:var(--cream);font:12px var(--mono);cursor:pointer;transition:background-color .2s,border-color .2s}
 .edit-tools button:hover{border-color:var(--red-hi)}
 .edit-tools [data-delete]:hover{background:var(--red);border-color:var(--red)}
-.item>.edit-tools{position:absolute;z-index:2;top:10px;left:10px;right:10px;justify-content:flex-end}
+.item>.edit-tools{position:absolute;z-index:2;top:calc(var(--drop) + 30px);left:10px;right:10px;justify-content:flex-end}
 .item.sold>.edit-tools{opacity:1}
 :is(.posts,.paper) .edit-tools{margin-top:12px}
 .add-new{cursor:pointer;color:var(--cream);background:none;font:400 20px var(--comic);transition:border-color .2s,background-color .2s}
 .add-new span{font:400 1.6em/1 var(--comic);color:var(--red-hi)}
 .add-new:hover{border-color:var(--red-hi);background:rgb(163 49 43/.08)}
-.add-card{flex:0 0 auto;height:100%;max-height:460px;aspect-ratio:.62;scroll-snap-align:start;border:2px dashed rgb(234 214 171/.32);border-radius:14px;display:grid;place-content:center;justify-items:center;gap:6px;padding:16px;text-align:center}
+.add-card{flex:0 0 auto;height:calc(100% - var(--drop));max-height:calc(540px - var(--drop));margin-top:var(--drop);aspect-ratio:.7;scroll-snap-align:start;border:2px dashed rgb(234 214 171/.32);display:grid;place-content:center;justify-items:center;gap:6px;padding:16px;text-align:center}
 .add-card span{font-size:64px}
 .add-row{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:14px 4px;border:0;border-bottom:1px dashed rgb(234 214 171/.32);text-align:left}
 .papers .add-row{margin-top:16px;border:1px dashed rgb(234 214 171/.32);border-radius:12px;padding:14px 18px}
-.is-hidden:not(.ad-photo){border-style:dashed}
-.item.is-hidden>:not(.edit-tools),.paper.is-hidden>:not(.edit-tools),.posts li.is-hidden>*{opacity:.5}
+.is-hidden:not(.ad-photo),.item.is-hidden .frame{border-style:dashed}
+.item.is-hidden>.hang,.item.is-hidden .frame>*,.paper.is-hidden>:not(.edit-tools),.posts li.is-hidden>*{opacity:.5}
 .posts li.is-hidden>div{opacity:1}
 .posts li.is-hidden>div>:not(.edit-tools){opacity:.5}
 .is-hidden-badge{font:11px var(--mono);vertical-align:middle;margin-left:6px;border-color:var(--red-hi);color:var(--red-hi)}

@@ -19,11 +19,11 @@ write**. The sign-in card links to GitHub's form with everything else filled in.
 | `index.html` | The page: every section's markup |
 | `shared/` | `main.js` (the starting point), `core.js` (helpers, data, which page is showing), the pixel loom, styles every page uses |
 | `home/` | The keychain, the red thread, the "Everything, in one thread" list |
-| `shop/` | What Art and Wardrobe share: the cards, the full-screen view, the Buy sheet |
+| `shop/` | What Art and Wardrobe share: the pieces hanging from the red thread, the full-screen view, the Buy sheet |
 | `art/`, `wardrobe/` | Each page's list |
 | `writing/` | Devlog and Research lists, the reading page, and `ink.js` (Markdown, made safe to show) |
 | `admin/` | Admin mode, loaded only once you sign in |
 | `data/` | What's on the site: `art.json`, `wardrobe.json`, `writing.json`, and each write-up's text in `writing/<id>.md` |
-| `img/` | `tags/` and `home/` for the design; `art/`, `wardrobe/`, `writing/` for photos added in admin mode |
+| `img/` | `tags/`, `home/` and `shop/` (the clip) for the design; `art/`, `wardrobe/`, `writing/` for photos added in admin mode |
 
 To run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.

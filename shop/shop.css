@@ -1,35 +1,63 @@
-/* The shop, shared by Art and Wardrobe: the sideways rail of cards, the full-screen preview (peek) and the Buy sheet. */
-.rail>*{animation:rise .7s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards}
+/* The shop, shared by Art and Wardrobe: the pieces hanging from a red thread, the full-screen preview (peek)
+   and the Buy sheet. Corners are square throughout. */
+.rail>*{animation:fade .8s ease var(--d,0s) backwards}
 .rail>:nth-child(1){--d:.3s}
-.rail>:nth-child(2){--d:.37s}
-.rail>:nth-child(3){--d:.44s}
-.rail>:nth-child(4){--d:.51s}
-.rail>:nth-child(n+5){--d:.58s}
+.rail>:nth-child(2){--d:.38s}
+.rail>:nth-child(3){--d:.46s}
+.rail>:nth-child(4){--d:.54s}
+.rail>:nth-child(n+5){--d:.62s}
 
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chip,.toggle{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
+.chip,.toggle{min-height:40px;padding:0 16px;border:1px solid var(--line);background:none;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
 .chip[aria-pressed=true]{background:var(--cream);color:var(--bg);border-color:var(--cream)}
 .toggle{margin-bottom:14px}
 .toggle input{accent-color:var(--red);width:18px;height:18px}
-.rail{flex:1;min-height:0;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:6px 0 12px;scrollbar-color:var(--red) transparent}
-.item{position:relative;flex:0 0 auto;height:100%;max-height:460px;aspect-ratio:.62;scroll-snap-align:start;background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(3px);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,translate .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
-.item{cursor:zoom-in}
-.item:hover,.item.flash{border-color:var(--red-hi)}
-.item:has(:focus-visible){translate:0 -4px;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--red-hi) 55%,transparent)}
-@media (hover:hover){.item:hover{translate:0 -4px;box-shadow:0 8px 18px -10px color-mix(in srgb,var(--red-hi) 55%,transparent)}}
+
+/* The rail runs the full width of the screen and scrolls sideways one piece at a time. A red thread runs along it
+   from one edge of the screen to the other (cards.js draws it as the rail's background, so it scrolls with the
+   pieces), --top px down at the ends and sagging --sag px in the middle; each piece's weight pulls it down a little
+   more where it hangs. Every piece, painting or wardrobe, is held to the thread by a red binder clip, and with nothing
+   for sale, one empty clip is left on the line.
+   cards.js sets each piece's --apex, the height of the middle of the thread where it hangs. The clip is placed from
+   there, and the frame starts just below the thread, --hangs below it (--drop). The whole piece hangs a touch off
+   straight, turned about that point. */
+.rail{--top:58;--sag:12;--hangs:6px;--drop:calc(76px + var(--hangs));--pad:max(4vw,16px);position:relative;flex:1;min-height:0;display:flex;align-items:flex-start;gap:clamp(30px,3.2vw,52px);
+  margin-inline:calc(-1 * var(--pad));padding:0 var(--pad) 14px;scroll-padding-inline:var(--pad);
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;background:no-repeat 0 0 local;scrollbar-color:var(--red) transparent}
+.rail>.empty{margin:var(--drop) 0 0}
+.rail>.spare~.empty{position:absolute;left:var(--pad);top:calc(var(--drop) + 36px);margin:0}
+.item,.spare{--drop:calc(var(--apex,70px) + var(--hangs));position:relative;flex:0 0 auto;height:100%;max-height:540px;aspect-ratio:.6;
+  transform-origin:50% var(--apex,70px);rotate:var(--tilt,0deg)}
+.item{scroll-snap-align:start;display:flex;flex-direction:column;padding-top:var(--drop);cursor:zoom-in}
+.item:nth-of-type(4n+1){--tilt:-.7deg}
+.item:nth-of-type(4n+2){--tilt:.5deg}
+.item:nth-of-type(4n+3){--tilt:-.35deg}
+.item:nth-of-type(4n){--tilt:.8deg}
+.spare{pointer-events:none;--tilt:-1.2deg}
+.hang{position:absolute;inset:0 0 auto;height:var(--drop);pointer-events:none}
+
+/* The clip (img/shop/clip.webp, 64 × 82): its body (from 40px down) is clamped on the thread, which passes behind it
+   54px down, and over the top of the frame just below; its folded-up wire handles stand above the thread. */
+.clipper{position:absolute;left:calc(50% - 32px);top:calc(var(--apex,70px) - 54px);width:64px;height:auto;filter:drop-shadow(2px 4px 3px rgb(0 0 0/.6))}
+
+.frame{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 8px 0;background:var(--panel);border:1px solid var(--line);transition:border-color .2s}
+.item:hover .frame,.item:has(:focus-visible) .frame,.item.flash .frame{border-color:var(--red-hi)}
+.item.flash{background:none}
+.item.flash .frame{background:color-mix(in srgb,var(--red) 14%,var(--panel))}
 .item .pic{flex:1;min-height:0;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
-.item .pic:focus-visible{outline-offset:-3px}
-.item svg,.item .pic img{display:block;width:100%;height:100%;object-fit:cover}
+.item .pic:focus-visible{outline-offset:2px}
+.item .pic :is(svg,img){display:block;width:100%;height:100%;object-fit:cover}
 .item .btn{cursor:pointer}
-.item .body2{padding:12px 14px 14px;display:grid;gap:2px}
+.item .body2{padding:12px 6px 14px;display:grid;gap:2px}
 .item h3{font-size:18px;margin:0}
 .price{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px}
 .price b{color:var(--cream);white-space:nowrap}
-.item.sold>*{opacity:.55}
+/* A sold piece still hangs (the frame stays solid in front of the loom); what is in it is faded. */
+.item.sold .frame>*{opacity:.55}
 
 .sheet{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.7);display:grid;place-items:center;padding:16px}
-.sheet-card{position:relative;background:var(--panel);border:1px solid var(--cream);border-radius:16px;padding:28px;max-width:480px;width:100%}
-.sheet-card textarea{width:100%;font:14px var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:none}
+.sheet-card{position:relative;background:var(--panel);border:1px solid var(--cream);padding:28px;max-width:480px;width:100%}
+.sheet-card textarea{width:100%;font:14px var(--mono);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:10px;resize:none}
 
 .peek{position:fixed;inset:0;z-index:45;overflow-y:auto;overscroll-behavior:contain;background:var(--bg)}
 .peek .loom{display:block}
@@ -37,17 +65,16 @@
 .peek .x{position:fixed;top:12px;right:12px;font-size:32px;z-index:2}
 .peek-track{height:calc(100svh + (var(--steps,1) - 1) * 70svh)}
 .peek-stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);grid-template-rows:minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;padding:clamp(20px,5vh,56px) max(4vw,16px)}
-.peek-frame{position:relative;margin:0;height:100%;max-width:100%;aspect-ratio:4/5;justify-self:center;overflow:hidden;overflow:clip;border:1px solid var(--line);border-radius:14px;background:var(--panel);animation:zoom .3s ease both}
+.peek-frame{position:relative;margin:0;height:100%;max-width:100%;aspect-ratio:4/5;justify-self:center;overflow:hidden;overflow:clip;border:1px solid var(--line);background:var(--panel);animation:fade .3s ease both}
 /* The frame is sized by the screen, never by the photo: the row is exactly the screen's height, and the photo sits
    inside the frame without a size of its own, so a 2000px photo can't stretch it. */
 .peek-pic{position:relative;width:100%;height:100%;will-change:transform}
 .peek-pic svg,.peek-pic img{display:block;width:100%;height:100%}
 .peek-pic img{position:absolute;inset:0}
 .peek-pic img{object-fit:contain}
-.peek-zoom{position:absolute;left:12px;bottom:12px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--cream);font-size:12px}
-@keyframes zoom{from{opacity:0;transform:scale(.96)}}
+.peek-zoom{position:absolute;left:12px;bottom:12px;padding:3px 10px;background:color-mix(in srgb,var(--bg) 82%,transparent);color:var(--cream);font-size:12px}
 .steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.steps button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--muted);font-size:12px;cursor:pointer}
+.steps button{min-height:34px;padding:0 12px;border:1px solid var(--line);background:none;color:var(--muted);font-size:12px;cursor:pointer}
 .steps button[aria-current]{border-color:var(--cream);color:var(--cream)}
 .peek-hint{margin:10px 0 0}
 .peek-hint .by-touch{display:none}
@@ -69,6 +96,6 @@ body.peeking{overflow:hidden}
   .peek-info h3{font-size:26px}
   .peek-info .price{margin:6px 0 0}
   .peek-hint{margin:4px 0 0}
-  .rail{height:400px;flex:none}
+  .rail{height:460px;flex:none}
 }
 @media (hover:none){.peek-hint .by-mouse{display:none}.peek-hint .by-touch{display:inline}}
