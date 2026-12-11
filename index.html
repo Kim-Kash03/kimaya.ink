@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kimaya · kimaya.ink</title>
 <meta name="description" content="Kimaya: art for sale, pre-loved clothes, tech devlogs and research notes.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M16 4 28 16 16 28 4 16Z' fill='none' stroke='%23ead6ab' stroke-width='3'/%3E%3Cpath d='M16 11 21 16 16 21 11 16Z' fill='%23c8443b'/%3E%3C/svg%3E">
+<!-- The tab icon: the glowing moon with the dancer from the About page. -->
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/moon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/icon/moon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/moon-192.png">
+<link rel="apple-touch-icon" href="img/icon/moon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -184,20 +188,35 @@
     </article>
   </section>
 
-  <section class="view page" id="v-about" data-view="about" hidden>
-    <div class="copy">
-      <span class="no">05</span>
-      <h2>About</h2>
-      <p class="lede">I'm Kimaya. I grew up around the woven motifs of Assam, and I work somewhere between art, fashion and technology. This site is my small shop, my lab notebook, and my reading room.</p>
-      <p class="links">
-        <a href="mailto:kimkash.official@gmail.com">kimkash.official@gmail.com</a>
-        <a href="https://www.instagram.com/kimoldcash/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://github.com/Kim-Kash03" target="_blank" rel="noopener">GitHub</a>
-      </p>
-      <p class="muted">The motifs behind each page (gos, gol buta, japi and kingkhap) are original pixel drawings based on traditional Assamese weaving motifs.</p>
+  <section class="view page about" id="v-about" data-view="about" hidden>
+    <p class="about-kicker">hello world</p>
+    <h3 class="about-big">About me</h3>
+    <div class="about-row">
+      <figure class="me">
+        <img src="img/about/me-900.webp" srcset="img/about/me-600.webp 600w, img/about/me-900.webp 900w" sizes="(max-width: 900px) 92vw, 30vw" width="900" height="1200"
+          alt="Kimaya on a stairway at night in a white top, hands on hips, eyes shut and mouth wide open mid-shout, in black and white">
+      </figure>
+      <div class="about-text">
+        <p>I'm Kimaya. Assam is home, though I grew up all over India, and that mix shows up in everything I make.
+          My work sits where art, fashion and technology meet.</p>
+        <p>I built this site to share parts of myself. It's a small shop, a lab notebook for my explorations, and a reading room for the ideas that shape them.</p>
+        <p class="links">
+          <a href="mailto:kimkash.official@gmail.com">kimkash.official@gmail.com</a>
+          <a href="https://www.instagram.com/kimoldcash/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://github.com/Kim-Kash03" target="_blank" rel="noopener">GitHub</a>
+        </p>
+      </div>
+      <figure class="room">
+        <img src="img/about/room-900.webp" srcset="img/about/room-900.webp 900w, img/about/room-1500.webp 1500w" sizes="(max-width: 900px) 70vw, 18vw" width="900" height="1200"
+          alt="A wooden door standing ajar in late afternoon sun, light falling across the wall and a dotted curtain, a room glimpsed beyond">
+        <figcaption>A room of one's own.</figcaption>
+      </figure>
     </div>
+    <p class="about-site" aria-hidden="true">kimaya.ink</p>
   </section>
 
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="about-bg" aria-hidden="true"></div>
   <canvas class="loom" id="loom" aria-hidden="true"></canvas>
 
 </main>

@@ -24,6 +24,6 @@ write**. The sign-in card links to GitHub's form with everything else filled in.
 | `writing/` | Devlog and Research lists, the reading page, and `ink.js` (Markdown, made safe to show) |
 | `admin/` | Admin mode, loaded only once you sign in |
 | `data/` | What's on the site: `art.json`, `wardrobe.json`, `writing.json`, and each write-up's text in `writing/<id>.md` |
-| `img/` | `tags/`, `home/` and `shop/` (the clip) for the design; `art/`, `wardrobe/`, `writing/` for photos added in admin mode |
+| `img/` | `tags/`, `home/`, `shop/` (the clip) and `backdrop/` (the painting behind the inner pages) and `icon/` (the tab icon) for the design, `about/` (me, my room and the moon behind the page); `art/`, `wardrobe/`, `writing/` for photos added in admin mode |
 
 To run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.

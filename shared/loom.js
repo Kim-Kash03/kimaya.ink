@@ -1,4 +1,5 @@
-// The pixel loom: a faint 32×32 drawing of an Assamese weaving motif behind the inner pages, which re-weaves itself
+// The pixel loom: a 32×32 drawing of an Assamese weaving motif, in dark colours like a shadow over the painting
+// behind the inner pages. It stays still, and re-weaves itself
 // (with a little glitch) into the next motif as you move between pages and items.
 import { reduce, onRoute } from "./core.js";
 
@@ -200,22 +201,5 @@ new ResizeObserver(() => {
   paint(shown);
 }).observe(loom);
 
-// The loom drifts a few pixels away from the mouse, so it reads as sitting behind the page.
-if (!reduce) {
-  const DRIFT = 12;
-  let want = { x: 0, y: 0 }, at = { x: 0, y: 0 }, driftRaf = 0;
-  const drift = () => {
-    at.x += (want.x - at.x) * .06;
-    at.y += (want.y - at.y) * .06;
-    loom.style.transform = `translate3d(${at.x.toFixed(2)}px, ${at.y.toFixed(2)}px, 0)`;
-    driftRaf = Math.abs(want.x - at.x) + Math.abs(want.y - at.y) > .05 ? requestAnimationFrame(drift) : 0;
-  };
-  addEventListener("pointermove", e => {
-    if (e.pointerType !== "mouse") return;
-    want = { x: (.5 - e.clientX / innerWidth) * 2 * DRIFT, y: (.5 - e.clientY / innerHeight) * 2 * DRIFT };
-    if (!driftRaf) driftRaf = requestAnimationFrame(drift);
-  }, { passive: true });
-}
-
-// Shown behind the inner pages; not on home, and not behind a piece being read.
-onRoute(route => weave(route !== "home" && route !== "read"));
+// Shown behind the inner pages; not on home, not behind a piece being read, and not on About (my room is there).
+onRoute(route => weave(!["home", "read", "about"].includes(route)));

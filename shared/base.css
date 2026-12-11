@@ -2,8 +2,8 @@
 :root{
   color-scheme:dark;
   --bg:#0b0a09;--panel:#161311;--cream:#ead6ab;--ink:#f2e8d5;--muted:#a89a82;
-  --red:#a3312b;--red-hi:#c8443b;--line:#2c2620;--on-red:#f2e8d5;
-  --loom-c:#ead6ab;--loom-r:#c8443b;--loom-m:#c79a5a;--loom-o:.14;
+  --red:#99251f;--red-hi:#c8443b;--line:#2c2620;--on-red:#f2e8d5;
+  --loom-c:#181717;--loom-r:#3d0f0c;--loom-m:#33240f;--loom-o:.62;
   /* Type: Array's dot-matrix for the name and other big numerals (the dots blur when small),
      hand-drawn Comico for headings and titles, JetBrains Mono for everything you read. */
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--comic:Comico,"Comic Sans MS","Marker Felt",cursive;--dots:Array,var(--mono);

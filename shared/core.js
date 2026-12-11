@@ -59,6 +59,8 @@ export function go(hash = "", focusId) {
     document.querySelectorAll(".view").forEach(v => (v.hidden = v.dataset.view !== route));
     // Inner pages fit the screen and scroll inside; home and a piece being read scroll as a whole page.
     document.body.classList.toggle("locked", route !== "home" && route !== "read");
+    // Which page is showing, for styles that differ by page (the painting behind Art, Wardrobe, Devlog, Research).
+    document.body.dataset.page = route;
   }
   if (route !== current || arg !== currentArg) {
     const before = current;
