@@ -1,13 +1,5 @@
 [
   {
-    "id": "d1",
-    "page": "devlog",
-    "title": "Building this website from scratch",
-    "date": "2026-11-28",
-    "summary": "Why I skipped the templates, how the keychain works, and what I want to add next.",
-    "tags": "html · css · js"
-  },
-  {
     "id": "d2",
     "page": "devlog",
     "title": "A tiny inventory tracker for my shop",
