@@ -1,19 +1,5 @@
 [
   {
-    "id": "c2",
-    "title": "Cream Linen Shirt",
-    "detail": "Linen · Size S",
-    "condition": "Like new",
-    "price": 900,
-    "colour": "#ead6ab",
-    "kind": "top",
-    "sold": false,
-    "story": [
-      "A relaxed linen shirt in natural cream that gets softer with every wash.",
-      "Like new, worn only a handful of times. Fits a small with room to layer."
-    ]
-  },
-  {
     "id": "c3",
     "title": "Black Wide Trousers",
     "detail": "Cotton · Waist 28",
