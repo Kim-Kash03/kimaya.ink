@@ -1,0 +1,75 @@
+[
+  {
+    "id": "c1",
+    "title": "Red Mekhela Set",
+    "detail": "Cotton silk · Size M",
+    "condition": "Worn twice",
+    "price": 2200,
+    "colour": "#a3312b",
+    "kind": "drape",
+    "sold": false,
+    "views": [
+      {
+        "zoom": 1
+      },
+      {
+        "zoom": 2,
+        "x": 50,
+        "y": 28,
+        "note": "Drape"
+      },
+      {
+        "zoom": 4,
+        "x": 55,
+        "y": 84,
+        "note": "Hem"
+      }
+    ],
+    "story": [
+      "A cotton-silk mekhela chador in a deep red, with a woven border along the hem and the edge of the chador.",
+      "Worn twice and stored folded in muslin since. No marks or pulls; the closer views show the border."
+    ]
+  },
+  {
+    "id": "c2",
+    "title": "Cream Linen Shirt",
+    "detail": "Linen · Size S",
+    "condition": "Like new",
+    "price": 900,
+    "colour": "#ead6ab",
+    "kind": "top",
+    "sold": false,
+    "story": [
+      "A relaxed linen shirt in natural cream that gets softer with every wash.",
+      "Like new, worn only a handful of times. Fits a small with room to layer."
+    ]
+  },
+  {
+    "id": "c3",
+    "title": "Black Wide Trousers",
+    "detail": "Cotton · Waist 28",
+    "condition": "Gently used",
+    "price": 750,
+    "colour": "#4a423b",
+    "kind": "bottom",
+    "sold": false,
+    "story": [
+      "High-waisted cotton trousers with a wide, straight leg and deep pockets.",
+      "Gently used, with a little softening at the hem."
+    ]
+  },
+  {
+    "id": "c4",
+    "title": "Handloom Stole",
+    "detail": "Eri silk · One size",
+    "condition": "Like new",
+    "price": 1500,
+    "colour": "#c79a5a",
+    "kind": "drape",
+    "sold": true,
+    "story": [
+      "A light eri silk stole woven on a handloom, warm without any weight.",
+      "Sold, and on its way to a new home."
+    ]
+  }
+]

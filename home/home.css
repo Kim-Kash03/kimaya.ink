@@ -1,0 +1,80 @@
+/* The home page: the collage, the keychain, the name, the red thread and the "Everything, in one thread" list. */
+.home :is(.backdrop,.thread,.clasp,.tag,.arc,.foot){animation:fade .5s ease backwards}
+.hero-name>h1>span,.hero-foot>p{animation:rise .7s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards}
+.hero-name>h1>span{--d:.08s}
+.hero-foot>p{--d:.16s}
+
+.hero{position:relative;min-height:calc(100svh - var(--nav));display:grid;grid-template-rows:1fr auto auto;justify-items:center;padding:28px max(4vw,16px) 36px}
+.corner{position:absolute;top:22px;margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tl{left:max(4vw,16px)}.tr{right:max(4vw,16px)}
+.hint{font-size:12px;color:var(--muted);margin:0 0 8px}
+
+.keys{position:relative;width:420px;height:470px;transform-origin:210px 8px}
+.keys[data-open=false]{animation:swing 5s ease-in-out infinite alternate}
+.clasp{position:absolute;left:170px;top:0;width:80px;height:150px;padding:0;background:none;border:0;cursor:pointer;z-index:5}
+.clasp svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(1px 3px 2.5px rgb(0 0 0/.55))}
+/* Tags sit above the holder, so each wire hooks over the bottom of the ring. (The drawings themselves: shared/pages.css.) */
+.tag{--a:var(--c);--len:40px;position:absolute;z-index:6;left:50%;top:140px;padding:0;background:none;border:0;cursor:pointer;
+  transform:translateX(-50%) rotate(var(--a));transform-origin:50% 0;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.keys[data-open=true] .tag{--a:var(--o);--len:96px}
+.keys[data-open=true] .tag:hover .body,.keys[data-open=true] .tag:focus-visible .body{transform:scale(1.06)}
+
+.hero-foot{width:100%;max-width:1240px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px}
+.hero h1{font:600 clamp(72px,11vw,150px)/1 var(--dots);margin:0}
+.hero-foot p{max-width:38ch;margin:0 0 14px;color:var(--muted)}
+.hero-name{display:grid;justify-items:start}
+
+/* The red thread across the home page. The back copy sits under everything (so the ring and the text
+   cover it); the front copy is masked to the one spot where the thread passes over the ring. */
+.home{position:relative}
+.thread{position:absolute;left:0;top:0;pointer-events:none}
+.thread.back{z-index:-1}
+.thread.front{z-index:10}
+.thread path{fill:none}
+.thread .s{stroke:var(--red-hi);stroke-width:var(--tw);stroke-linecap:round;stroke-linejoin:round}
+.thread .k{fill:var(--red-hi)}
+/* The collage behind the home page, held still in the window while the page scrolls over it,
+   and faded into the dark page colour so the keychain and the list read on top of it. */
+.backdrop{position:fixed;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.38;pointer-events:none}
+/* The name and the list's heading are two stacked copies of the same text. The first copy keeps the brightness
+   of a light grey but takes its colour from whatever is behind it (luminosity), and the second pushes that colour
+   to full strength (saturation), so each letter glows in the colour of the collage under it.
+   That only works if nothing between the text and the collage starts its own stacking context: which is why
+   .home is not isolated and the entrance animations run on the copies and the pieces around them, not on .home, its bands or the h1. */
+.glow{display:inline-grid}
+.glow>span{grid-area:1/1;color:#b8b8b8;mix-blend-mode:luminosity}
+.glow>span+span{color:#f00;mix-blend-mode:saturation;user-select:none}
+/* Small text on the collage gets a soft halo in the page colour. */
+.home :is(.idx-text p,.arc small,.foot){text-shadow:0 0 2px var(--bg),0 0 6px var(--bg),0 0 12px var(--bg)}
+
+.band{padding:clamp(48px,7vw,104px) max(4vw,16px)}
+.index{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.idx-text{justify-self:end;max-width:420px}
+.idx-text p{color:var(--muted)}
+.arc{height:460px;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y mandatory;padding:210px 0 210px 16px;
+  mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+.arc::-webkit-scrollbar{display:none}
+.arc button{display:block;scroll-snap-align:center;background:none;border:0;color:var(--muted);text-align:left;
+  font:400 clamp(18px,2.2vw,26px)/1 var(--comic);padding:8px 0;min-height:44px;cursor:pointer;white-space:nowrap;transform-origin:left center;transition:color .2s}
+.arc button small{font:12px var(--mono);color:var(--red-hi);margin-left:10px;vertical-align:middle}
+.arc button.on{color:var(--cream)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:24px max(4vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot p{margin:0}
+
+@media (max-width:900px){
+  .index{grid-template-columns:minmax(0,1fr)}
+  .idx-text{justify-self:start}
+  .arc{height:360px;padding:160px 0 160px 16px}
+}
+@media (max-width:760px){
+  .corner.tr{display:none}
+}
+@media (max-width:640px){
+  .keys{margin:24px 0 -60px;scale:.86;translate:12px 0}
+}
+@media (max-width:480px){
+  .keys{margin:24px -60px -120px;scale:.72}
+}
+@media (max-width:379px){
+  .keys{margin-bottom:-175px;scale:.6}
+}

@@ -1,0 +1,61 @@
+/* Writing: the Devlog and Research lists, and the page a piece is read on (#read/<id>). */
+.list{flex:1;min-height:0;max-width:880px;overflow-y:auto;margin:0;padding:0 8px 0 0;list-style:none;border-top:1px solid var(--line);scrollbar-color:var(--red) transparent}
+.posts li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.posts li.none{display:block}
+.posts time{color:var(--muted);font-size:13px;white-space:nowrap}
+.posts h3{margin:0 0 4px}
+.posts p{margin:0;color:var(--muted)}
+.posts .tags{grid-column:2;font-size:12px;color:var(--red-hi)}
+.paper{position:relative;padding:20px 0 20px 18px;border-bottom:1px solid var(--line);border-left:3px solid var(--red);margin-top:16px}
+.paper h3{font-size:clamp(20px,2vw,26px)}
+.paper p{margin:0;max-width:68ch}
+.paper::after{content:"";display:block;clear:both}
+.paper .cover{float:right;width:min(200px,34%);aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:2px 0 10px 20px;border:1px solid var(--line)}
+:is(.paper,.posts) h3 a{text-decoration:none}
+:is(.paper,.posts) h3 a:hover{text-decoration:underline;text-decoration-color:var(--red-hi);text-underline-offset:4px}
+.read{display:inline-block;margin-top:10px;font-size:13px;color:var(--red-hi);text-decoration:none}
+.read:hover{text-decoration:underline}
+
+/* Reading a piece: the page's key at the top, then one column set for long reading. The page scrolls as a whole. */
+.reader{position:relative;z-index:1;padding:clamp(20px,3vw,40px) max(4vw,16px) 80px}
+.reader .page-head{margin-bottom:26px}
+.back{color:var(--muted);font-size:13px;text-decoration:none}
+.back:hover{color:var(--cream)}
+.reader .head-text .meta{margin:6px 0 12px;font-size:13px}
+.piece{max-width:68ch;animation:rise .7s cubic-bezier(.16,1,.3,1) .08s backwards}
+.piece>h2{font-size:clamp(34px,5vw,64px);margin-bottom:.3em}
+.piece>.lede{font-size:17px;max-width:none;margin-bottom:28px}
+.read-cover{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin:0 0 32px}
+.prose{font-size:16px;line-height:1.85}
+.prose>*{margin:0 0 1.15em}
+.prose :is(h3,h4,h5){margin:1.8em 0 .5em}
+.prose h3{font-size:clamp(24px,2.6vw,32px)}
+.prose h4{font-size:22px}
+.prose h5{font-size:18px}
+.prose a{color:var(--cream);text-decoration-color:var(--red-hi);text-underline-offset:3px}
+.prose strong{color:var(--cream)}
+.prose blockquote{margin-left:0;padding-left:18px;border-left:3px solid var(--red);color:var(--cream)}
+.prose blockquote>:last-child{margin-bottom:0}
+.prose figure{margin:2em 0}
+.prose img{display:block;max-width:100%;height:auto;border-radius:12px;margin:0 auto}
+.prose figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+/* A break in the text is a short length of the red thread. */
+.prose hr{border:0;height:3px;width:120px;margin:2.4em auto;background:var(--red-hi);border-radius:3px}
+.prose :is(ul,ol){padding-left:1.4em}
+.prose li{margin:.3em 0}
+.prose code{font:inherit;font-size:.92em;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.prose pre{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;line-height:1.6}
+.prose pre code{background:none;border:0;padding:0}
+.prose table{border-collapse:collapse;display:block;overflow-x:auto}
+.prose :is(th,td){border:1px solid var(--line);padding:6px 10px;text-align:left}
+.read-end{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 28px;font-size:13px}
+.read-end a{color:var(--red-hi);text-decoration:none}
+.read-end a:hover{text-decoration:underline}
+
+@media (max-width:900px){
+  .list{overflow:visible}
+}
+@media (max-width:760px){
+  .posts li{grid-template-columns:minmax(0,1fr)}
+  .posts .tags{grid-column:1}
+}

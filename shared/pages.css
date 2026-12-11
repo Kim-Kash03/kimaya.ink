@@ -1,0 +1,53 @@
+/* The inner pages (Art, Wardrobe, Devlog, Research, About): a screen-high column with the page's key at the top,
+   and the pixel loom (shared/loom.js) faintly behind. Also the tag drawings, which the home keychain uses too. */
+.page{position:relative;z-index:1;height:calc(100svh - var(--nav) - var(--foot));display:grid;grid-template-columns:minmax(0,1fr);padding:clamp(20px,3vw,40px) max(4vw,16px) 12px}
+.copy{display:flex;flex-direction:column;min-height:0}
+.copy>*{animation:rise .7s cubic-bezier(.16,1,.3,1) var(--d,0s) backwards}
+.copy>.rail{animation:none}
+.copy>:nth-child(2){--d:.08s}
+.copy>:nth-child(3){--d:.16s}
+.copy>:nth-child(4){--d:.24s}
+.copy>:nth-child(5){--d:.32s}
+.no{font-size:13px;color:var(--red-hi)}
+.copy>.no{font:600 clamp(36px,3.6vw,50px)/1 var(--dots);margin-bottom:8px}
+.lede{color:var(--muted);max-width:56ch;margin:0 0 16px}
+.lede a{color:var(--cream)}
+
+/* The tags: each is a drawing with its hole drawn in (see-through already), hung on a thin steel wire.
+   The wire runs on top of the tag down to the hole (--hole-y below the top), and the drawing is shifted sideways
+   (--shift) so the hole sits under the wire. Art and wardrobe are drawn leaning (about 19deg right and 17deg left),
+   so on the keychain their angles are offset by that much from the fan the other two make. */
+.string{position:relative;z-index:1;display:block;width:2.5px;height:var(--len);margin:0 auto;background:linear-gradient(90deg,#454a52,#c6cad0 45%,#7a818b);transition:height .7s cubic-bezier(.3,1.5,.5,1)}
+.body{display:block;margin-top:calc(-1 * var(--hole-y));translate:var(--shift) 0;transition:transform .25s}
+.body img{width:100%;height:100%;display:block}
+.t-research .body{width:137px;height:170px;--hole-y:24px;--shift:.9%}
+.t-wardrobe .body{width:136px;height:180px;--hole-y:13px;--shift:-13.3%}
+.t-devlog .body{width:93px;height:210px;--hole-y:11px;--shift:-6.6%}
+.t-art .body{width:111px;height:196px;--hole-y:25px;--shift:21.4%}
+
+/* On each page its tag hangs from the red thread on a small steel ring, like the key to that page.
+   The ring is at the top middle of .key; the thread drawing (#keyline) runs off the left edge of the screen. */
+.page-head{display:flex;align-items:flex-end;gap:clamp(18px,3vw,40px);margin-bottom:14px}
+.page-head .lede{margin-bottom:12px}
+.key{position:relative;flex:none;zoom:.9;padding-top:34px;--len:16px}
+.key-line{position:absolute;left:calc(50% - 400px);top:0;width:600px;height:80px;overflow:visible;pointer-events:none}
+.key-swing{transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite alternate}
+/* Hanging free, each tag turns about its hole until its weight is straight below it (the drawings lean, and
+   their holes are off-centre), so the pages' keys hang plumb where the keychain's are fanned out. */
+.key .body{transform-origin:var(--hole-x) var(--hole-y);rotate:var(--hang,0deg)}
+.key.t-art{--hole-x:28.6%;--hang:18deg}
+.key.t-wardrobe{--hole-x:63.3%;--hang:-13deg}
+.key.t-devlog{--hole-x:56.6%;--hang:-4deg}
+.key.t-research{--hole-x:49.1%}
+
+.loom{--s:min(calc(100svh - var(--nav) - var(--foot) - 32px),64vw);position:fixed;z-index:0;right:max(4vw,16px);top:calc(var(--nav) + 16px);
+  width:var(--s);height:var(--s);opacity:var(--loom-o);pointer-events:none;display:none}
+.loom.show{display:block}
+
+@media (max-width:900px){
+  .page{height:auto;grid-template-columns:minmax(0,1fr);padding-bottom:40px}
+  .loom{--s:min(96vw,78svh);right:auto;left:50%;top:calc(50% + var(--nav) / 2);translate:-50% -50%;opacity:calc(var(--loom-o) * .72)}
+}
+@media (max-width:760px){
+  .key{zoom:.72}
+}

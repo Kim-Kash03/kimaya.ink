@@ -6,7 +6,6 @@
 <title>Kimaya · kimaya.ink</title>
 <meta name="description" content="Kimaya: art for sale, pre-loved clothes, tech devlogs and research notes.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M16 4 28 16 16 28 4 16Z' fill='none' stroke='%23ead6ab' stroke-width='3'/%3E%3Cpath d='M16 11 21 16 16 21 11 16Z' fill='%23c8443b'/%3E%3C/svg%3E">
-<script>try{document.documentElement.dataset.mode=localStorage.getItem("kimaya-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"day":"night")}catch(e){document.documentElement.dataset.mode="night"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -14,78 +13,126 @@
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <!-- Array Semibold Wide (dot-matrix) and Comico (hand-drawn), free from Fontshare under the ITF Free Font License -->
 <link href="https://api.fontshare.com/v2/css?f[]=array@601&f[]=comico@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shared/base.css">
+<link rel="stylesheet" href="shared/pages.css">
+<link rel="stylesheet" href="home/home.css">
+<link rel="stylesheet" href="shop/shop.css">
+<link rel="stylesheet" href="writing/writing.css">
 </head>
 <body>
+<!-- The warp behind the menu's glass bubble (see .liquid). -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.014 0.045" numOctaves="2" seed="4" result="noise"/>
+    <feGaussianBlur in="noise" stdDeviation="1.5" result="warp"/>
+    <feDisplacementMap in="SourceGraphic" in2="warp" scale="100" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- The thread at the top of each page: it comes in from the left edge, through a small steel ring (over the
+       ring's left side, under its right) and ends in a curl and a knot. The page's tag hangs from the ring (see .key). -->
+  <linearGradient id="key-wire" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d3d7dd"/><stop offset=".22" stop-color="#a4aab3"/><stop offset=".44" stop-color="#5d636c"/>
+    <stop offset=".56" stop-color="#7d848e"/><stop offset=".78" stop-color="#bcc1c8"/><stop offset="1" stop-color="#5c626b"/>
+  </linearGradient>
+  <clipPath id="key-over"><circle cx="389" cy="29" r="6.5"/></clipPath>
+  <symbol id="keyline" viewBox="0 0 600 80" overflow="visible">
+    <path id="key-thread" d="M-10 4C120 6 300 52 389 30C395 28 405 22 413 20C440 14 462 20 470 34C478 48 462 58 452 48C444 40 458 30 478 34C492 37 500 44 506 50" fill="none" stroke="var(--red-hi)" stroke-width="3.2" stroke-linecap="round"/>
+    <g fill="none">
+      <circle cx="400" cy="26" r="11" stroke="#2a2e34" stroke-width="5"/>
+      <circle cx="400" cy="26" r="11" stroke="url(#key-wire)" stroke-width="3.4"/>
+      <circle cx="400" cy="26" r="11" stroke="#fff" stroke-opacity=".4" stroke-width=".8" transform="translate(-.7 -.7)"/>
+    </g>
+    <use href="#key-thread" clip-path="url(#key-over)"/>
+    <circle cx="506" cy="50" r="4.4" fill="var(--red-hi)"/>
+  </symbol>
+</svg>
 
 <header class="nav">
   <a class="logo" href="#home">kimaya<span>.ink</span></a>
-  <nav id="links">
+  <nav id="links" class="liquid">
     <a href="#art">Art</a>
     <a href="#wardrobe">Wardrobe</a>
     <a href="#devlog">Devlog</a>
     <a href="#research">Research</a>
     <a href="#about">About</a>
   </nav>
-  <div class="mode" role="group" aria-label="Colour mode">
-    <button type="button" data-mode="night" aria-pressed="true" aria-label="Night"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.6 1.8a6.4 6.4 0 1 0 3.6 9.8 5.2 5.2 0 0 1-3.6-9.8z" fill="currentColor"/></svg><span>Night</span></button>
-    <button type="button" data-mode="day" aria-pressed="false" aria-label="Day"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M3 13l1.4-1.4M11.6 4.4 13 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span>Day</span></button>
-  </div>
-  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <button class="menu liquid" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
 
 <main>
   <section class="view home" id="v-home" data-view="home">
+    <img class="backdrop" src="img/home/home-bg-1280.webp" srcset="img/home/home-bg-1280.webp 1280w, img/home/home-bg-2560.webp 2560w" sizes="max(100vw, 142vh)" alt="" decoding="async">
     <svg class="thread back" id="threadBack" aria-hidden="true"></svg>
     <svg class="thread front" id="threadFront" aria-hidden="true"></svg>
     <div class="hero">
 
       <div class="keys" id="keys" data-open="false">
         <button class="clasp" id="clasp" aria-label="Open or close the keychain">
+          <!-- Satin steel, lit from the top left. The loop and the ring are round wire: a dark edge, a chrome
+               band and a thin highlight nudged towards the light. The bar is a bevelled plate with a real hole. -->
           <svg viewBox="0 0 80 150" aria-hidden="true">
-            <rect x="16" y="4" width="48" height="80" rx="24" fill="none" stroke="var(--cream)" stroke-width="7"/>
-            <rect x="6" y="76" width="68" height="32" rx="6" fill="var(--cream)"/>
-            <circle cx="40" cy="92" r="7" fill="var(--bg)"/>
-            <circle cx="40" cy="128" r="18" fill="none" stroke="var(--cream)" stroke-width="6"/>
+            <defs>
+              <linearGradient id="kc-wire" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d3d7dd"/><stop offset=".22" stop-color="#a4aab3"/><stop offset=".44" stop-color="#5d636c"/>
+                <stop offset=".56" stop-color="#7d848e"/><stop offset=".78" stop-color="#bcc1c8"/><stop offset="1" stop-color="#5c626b"/>
+              </linearGradient>
+              <linearGradient id="kc-plate" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#cdd1d7"/><stop offset=".2" stop-color="#afb5bd"/><stop offset=".5" stop-color="#717882"/>
+                <stop offset=".62" stop-color="#8d949e"/><stop offset="1" stop-color="#b7bcc4"/>
+              </linearGradient>
+              <linearGradient id="kc-hole" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a2e34"/><stop offset="1" stop-color="#c6cad0"/>
+              </linearGradient>
+            </defs>
+            <g fill="none">
+              <rect x="16" y="4" width="48" height="80" rx="24" stroke="#2a2e34" stroke-width="8"/>
+              <rect x="16" y="4" width="48" height="80" rx="24" stroke="url(#kc-wire)" stroke-width="6"/>
+              <rect x="16" y="4" width="48" height="80" rx="24" stroke="#fff" stroke-opacity=".42" stroke-width="1" transform="translate(-1.1 -1.1)"/>
+            </g>
+            <path d="M12 76h56a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6V82a6 6 0 0 1 6-6zM47 92a7 7 0 1 0-14 0a7 7 0 1 0 14 0z" fill="url(#kc-plate)" fill-rule="evenodd" stroke="#2a2e34" stroke-width="1"/>
+            <path d="M12.5 77.6h55M8 83.5v18" stroke="#fff" stroke-opacity=".5" stroke-width="1" stroke-linecap="round" fill="none"/>
+            <path d="M12.5 106.5h55M72 83.5v18" stroke="#3a3f46" stroke-opacity=".7" stroke-width="1" stroke-linecap="round" fill="none"/>
+            <circle cx="40" cy="92" r="6.4" fill="none" stroke="url(#kc-hole)" stroke-width="1.4"/>
+            <g fill="none">
+              <circle cx="40" cy="128" r="18" stroke="#2a2e34" stroke-width="7"/>
+              <circle cx="40" cy="128" r="18" stroke="url(#kc-wire)" stroke-width="5"/>
+              <circle cx="40" cy="128" r="18" stroke="#2a2e34" stroke-opacity=".55" stroke-width=".6"/>
+              <circle cx="40" cy="128" r="18" stroke="#fff" stroke-opacity=".4" stroke-width="1" transform="translate(-1 -1)"/>
+            </g>
           </svg>
         </button>
-        <button class="tag t-research" data-go="research" style="--c:14deg;--o:62deg"><i class="string"></i><span class="body"><b class="label">research</b></span></button>
-        <button class="tag t-wardrobe" data-go="wardrobe" style="--c:28deg;--o:22deg"><i class="string"></i><span class="body"><b class="label">wardrobe</b></span></button>
-        <button class="tag t-devlog" data-go="devlog" style="--c:-4deg;--o:-20deg"><i class="string"></i><span class="body"><b class="label">devlog</b></span></button>
-        <button class="tag t-art" data-go="art" style="--c:-22deg;--o:-62deg"><i class="string"></i><span class="body"><b class="label">art</b></span></button>
+        <button class="tag t-research" data-go="research" style="--c:18deg;--o:62deg"><i class="string"></i><span class="body"><img src="img/tags/tag-research-2x.webp" srcset="img/tags/tag-research-2x.webp 2x, img/tags/tag-research-3x.webp 3x" width="137" height="170" alt="Research"></span></button>
+        <button class="tag t-wardrobe" data-go="wardrobe" style="--c:13deg;--o:15deg"><i class="string"></i><span class="body"><img src="img/tags/tag-wardrobe-2x.webp" srcset="img/tags/tag-wardrobe-2x.webp 2x, img/tags/tag-wardrobe-3x.webp 3x" width="136" height="180" alt="Wardrobe"></span></button>
+        <button class="tag t-devlog" data-go="devlog" style="--c:4deg;--o:-24deg"><i class="string"></i><span class="body"><img src="img/tags/tag-devlog-2x.webp" srcset="img/tags/tag-devlog-2x.webp 2x, img/tags/tag-devlog-3x.webp 3x" width="93" height="210" alt="Devlog"></span></button>
+        <button class="tag t-art" data-go="art" style="--c:-21deg;--o:-43deg"><i class="string"></i><span class="body"><img src="img/tags/tag-art-2x.webp" srcset="img/tags/tag-art-2x.webp 2x, img/tags/tag-art-3x.webp 3x" width="111" height="196" alt="Art"></span></button>
       </div>
 
       <div class="hero-foot">
         <div class="hero-name">
-          <div class="status" id="status"></div>
-          <h1>Kimaya</h1>
+          <h1 class="glow"><span>Kimaya</span><span aria-hidden="true">Kimaya</span></h1>
         </div>
         
       </div>
     </div>
 
-    <div class="border" aria-hidden="true"></div>
-
     <div class="band index">
       <div class="idx-text">
-        <h2>Everything, in one thread</h2>
-        <p>Scroll the thread to browse every piece, garment and post. Tap one to open it.</p>
+        <h2 class="glow"><span>Everything, in one thread</span><span aria-hidden="true">Everything, in one thread</span></h2>
         <p class="muted" id="idxNow" aria-live="polite"></p>
       </div>
       <div class="arc" id="arc" tabindex="0" aria-label="All items, scrollable"></div>
     </div>
 
     <footer class="foot">
-      <p>© <span id="year"></span> Kimaya · kimaya.ink</p>
-      <p>Listings, posts and prices are sample content for now.</p>
+      <p>© <span id="year"></span>· kimaya.ink</p>
     </footer>
   </section>
 
   <section class="view page" id="v-art" data-view="art" hidden>
     <div class="copy">
-      <span class="no">01</span>
-      <h2>Art for sale</h2>
-      <p class="lede">Original paintings and prints, shipped from India. Tap Buy to message me.</p>
+      <div class="page-head">
+        <div class="key t-art" aria-hidden="true"><svg class="key-line" viewBox="0 0 600 80"><use href="#keyline"/></svg><div class="key-swing"><i class="string"></i><span class="body"><img src="img/tags/tag-art-2x.webp" srcset="img/tags/tag-art-2x.webp 2x, img/tags/tag-art-3x.webp 3x" width="111" height="196" alt=""></span></div></div>
+        <div class="head-text"><h2 class="sr-only">Art for sale</h2><p class="lede">Original paintings and prints, shipped from India. Tap Buy to message me.</p></div>
+      </div>
       <div class="filters" id="artFilters"></div>
       <div class="rail" id="artGrid"></div>
     </div>
@@ -93,9 +140,10 @@
 
   <section class="view page" id="v-wardrobe" data-view="wardrobe" hidden>
     <div class="copy">
-      <span class="no">02</span>
-      <h2>Wardrobe resale</h2>
-      <p class="lede">Pieces from my own closet, worn with love and ready for a new home.</p>
+      <div class="page-head">
+        <div class="key t-wardrobe" aria-hidden="true"><svg class="key-line" viewBox="0 0 600 80"><use href="#keyline"/></svg><div class="key-swing"><i class="string"></i><span class="body"><img src="img/tags/tag-wardrobe-2x.webp" srcset="img/tags/tag-wardrobe-2x.webp 2x, img/tags/tag-wardrobe-3x.webp 3x" width="136" height="180" alt=""></span></div></div>
+        <div class="head-text"><h2 class="sr-only">Wardrobe resale</h2><p class="lede">Pieces from my own closet, worn with love and ready for a new home.</p></div>
+      </div>
       <label class="toggle"><input type="checkbox" id="hideSold"> Hide sold pieces</label>
       <div class="rail" id="clothGrid"></div>
     </div>
@@ -103,20 +151,37 @@
 
   <section class="view page" id="v-devlog" data-view="devlog" hidden>
     <div class="copy">
-      <span class="no">03</span>
-      <h2>Devlog</h2>
-      <p class="lede">Notes from building my tech projects: what worked, what broke, what's next.</p>
+      <div class="page-head">
+        <div class="key t-devlog" aria-hidden="true"><svg class="key-line" viewBox="0 0 600 80"><use href="#keyline"/></svg><div class="key-swing"><i class="string"></i><span class="body"><img src="img/tags/tag-devlog-2x.webp" srcset="img/tags/tag-devlog-2x.webp 2x, img/tags/tag-devlog-3x.webp 3x" width="93" height="210" alt=""></span></div></div>
+        <div class="head-text"><h2 class="sr-only">Devlog</h2><p class="lede">Notes from building my tech projects: what worked, what broke, what's next.</p></div>
+      </div>
       <ol class="list posts" id="devPosts"></ol>
     </div>
   </section>
 
   <section class="view page" id="v-research" data-view="research" hidden>
     <div class="copy">
-      <span class="no">04</span>
-      <h2>Research</h2>
-      <p class="lede">Longer writing from my own research, with the abstract up front.</p>
+      <div class="page-head">
+        <div class="key t-research" aria-hidden="true"><svg class="key-line" viewBox="0 0 600 80"><use href="#keyline"/></svg><div class="key-swing"><i class="string"></i><span class="body"><img src="img/tags/tag-research-2x.webp" srcset="img/tags/tag-research-2x.webp 2x, img/tags/tag-research-3x.webp 3x" width="137" height="170" alt=""></span></div></div>
+        <div class="head-text"><h2 class="sr-only">Research</h2><p class="lede">Longer writing: essays, research and things I keep thinking about.</p></div>
+      </div>
       <div class="list papers" id="papers"></div>
     </div>
+  </section>
+
+  <!-- A piece of writing, read on the site (#read/<id>); filled in by writing/writing.js. -->
+  <section class="view reader" id="v-read" data-view="read" hidden>
+    <div class="page-head">
+      <div id="readKey"></div>
+      <div class="head-text"><a class="back" id="readBack" href="#research">← Research</a><p class="meta" id="readMeta"></p></div>
+    </div>
+    <article class="piece" aria-labelledby="readTitle">
+      <h2 id="readTitle"></h2>
+      <p class="lede" id="readSub"></p>
+      <img class="read-cover" id="readCover" alt="" hidden>
+      <div class="prose" id="readBody"></div>
+      <p class="read-end" id="readEnd"></p>
+    </article>
   </section>
 
   <section class="view page" id="v-about" data-view="about" hidden>
@@ -126,18 +191,15 @@
       <p class="lede">I'm Kimaya. I grew up around the woven motifs of Assam, and I work somewhere between art, fashion and technology. This site is my small shop, my lab notebook, and my reading room.</p>
       <p class="links">
         <a href="mailto:kimkash.official@gmail.com">kimkash.official@gmail.com</a>
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.instagram.com/kimoldcash/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://github.com/Kim-Kash03" target="_blank" rel="noopener">GitHub</a>
       </p>
-      <p class="muted">The woven border and the motifs behind each page (gos, gol buta, japi and kingkhap) are original pixel drawings based on traditional Assamese weaving motifs.</p>
+      <p class="muted">The motifs behind each page (gos, gol buta, japi and kingkhap) are original pixel drawings based on traditional Assamese weaving motifs.</p>
     </div>
   </section>
 
   <canvas class="loom" id="loom" aria-hidden="true"></canvas>
 
-  <div class="corners" id="corners" hidden>
-    <span>From Assam</span><span>Independent maker</span><span>Since 2026</span><span id="pageNo">01 / 05</span>
-  </div>
 </main>
 
 <div class="peek" id="peek" hidden>
@@ -173,7 +235,7 @@
     <p class="muted" id="sheetKind"></p>
     <h3 id="sheetTitle"></h3>
     <p id="sheetMeta"></p>
-    <p>To buy, email <b>kimkash.official@gmail.com</b> or DM me on Instagram with the item name. Copy the message below to make it quick.</p>
+    <p>To buy, email <b>kimkash.official@gmail.com</b> or DM me on Instagram at <a href="https://www.instagram.com/kimoldcash/" target="_blank" rel="noopener">@kimoldcash</a> with the item name. Copy the message below to make it quick.</p>
     <textarea id="sheetMsg" rows="3" readonly></textarea>
     <div class="row">
       <button class="btn" id="copyBtn">Copy message</button>
@@ -183,6 +245,6 @@
   </div>
 </div>
 
-<script src="script.js"></script>
+<script type="module" src="shared/main.js"></script>
 </body>
 </html>
