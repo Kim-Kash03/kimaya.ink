@@ -1,36 +1,5 @@
 [
   {
-    "id": "c1",
-    "title": "Red Mekhela Set",
-    "detail": "Cotton silk · Size M",
-    "condition": "Worn twice",
-    "price": 2200,
-    "colour": "#a3312b",
-    "kind": "drape",
-    "sold": false,
-    "views": [
-      {
-        "zoom": 1
-      },
-      {
-        "zoom": 2,
-        "x": 50,
-        "y": 28,
-        "note": "Drape"
-      },
-      {
-        "zoom": 4,
-        "x": 55,
-        "y": 84,
-        "note": "Hem"
-      }
-    ],
-    "story": [
-      "A cotton-silk mekhela chador in a deep red, with a woven border along the hem and the edge of the chador.",
-      "Worn twice and stored folded in muslin since. No marks or pulls; the closer views show the border."
-    ]
-  },
-  {
     "id": "c2",
     "title": "Cream Linen Shirt",
     "detail": "Linen · Size S",
