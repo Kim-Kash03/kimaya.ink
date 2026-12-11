@@ -1,18 +1,1 @@
-[
-  {
-    "id": "d2",
-    "page": "devlog",
-    "title": "A tiny inventory tracker for my shop",
-    "date": "2026-11-10",
-    "summary": "Keeping art and clothes listings in one file and generating pages from it.",
-    "tags": "python · json"
-  },
-  {
-    "id": "d3",
-    "page": "devlog",
-    "title": "Drawing motifs as pixel art",
-    "date": "2026-10-22",
-    "summary": "Turning hand sketches of textile patterns into 32 by 32 pixel art.",
-    "tags": "pixel art · canvas"
-  }
-]
+[]
